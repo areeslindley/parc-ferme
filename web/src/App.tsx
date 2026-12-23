@@ -47,7 +47,7 @@ function Shell() {
       <ScrollToTop />
       <header className="topbar">
         <Link className="brand link" to="/">
-          <span className="brand-mark" aria-hidden="true" />
+          <img className="brand-mark" src={`${import.meta.env.BASE_URL}f1-car.svg`} alt="" />
           <span>Race Lens</span>
         </Link>
         <nav className="main-nav" aria-label="Sections">
