@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 48" role="img" aria-label="Formula 1 car">
   <defs>
     <linearGradient id="car" x1="2" y1="4" x2="126" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ff3df2"/>
-      <stop offset="1" stop-color="#2ee6ff"/>
+      <stop offset="0" stop-color="#e10600"/>
+      <stop offset="1" stop-color="#e10600"/>
     </linearGradient>
   </defs>
   <g fill="url(#car)">
@@ -24,6 +24,6 @@
   </g>
   <circle cx="42" cy="36" r="9" fill="#07080d" stroke="url(#car)" stroke-width="2.6"/>
   <circle cx="84" cy="36" r="8" fill="#07080d" stroke="url(#car)" stroke-width="2.6"/>
-  <circle cx="42" cy="36" r="3.1" fill="#2ee6ff"/>
-  <circle cx="84" cy="36" r="2.7" fill="#ff3df2"/>
+  <circle cx="42" cy="36" r="3.1" fill="#e10600"/>
+  <circle cx="84" cy="36" r="2.7" fill="#e10600"/>
 </svg>

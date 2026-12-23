@@ -48,7 +48,10 @@ function Shell() {
       <header className="topbar">
         <Link className="brand link" to="/">
           <img className="brand-mark" src={`${import.meta.env.BASE_URL}f1-car.svg`} alt="" />
-          <span>Parc Fermé</span>
+          <span className="brand-lockup">
+            <span className="brand-name">Parc Fermé</span>
+            <span className="brand-speed" aria-hidden="true" />
+          </span>
         </Link>
         <nav className="main-nav" aria-label="Sections">
           {links.map(([to, label]) => (
