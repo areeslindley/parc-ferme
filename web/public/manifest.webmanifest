@@ -1,0 +1,17 @@
+{
+  "name": "Parc Fermé",
+  "short_name": "Parc Fermé",
+  "description": "F1 data visualisation for races, drivers and seasons.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07080d",
+  "theme_color": "#07080d",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

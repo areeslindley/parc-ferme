@@ -1,4 +1,6 @@
-# F1 data starter
+# Parc Fermé
+
+Parc Fermé is an F1 data visualisation web app, published at [https://areeslindley.github.io/parc-ferme/](https://areeslindley.github.io/parc-ferme/).
 
 Small Python project for exploring Formula 1 sessions with [FastF1](https://docs.fastf1.dev) and Pandas.
 
@@ -46,7 +48,7 @@ python explore_session.py --year 2025 --event "Las Vegas" --session R
 
 The script prints session results, then either FastF1 laps / weather / telemetry or the Jolpica lap-time and pit-stop tables that are available without F1TV.
 
-## Web dashboard
+## Web app
 
 `export_session.py` writes race data, sprint results, season standings and driver profiles to `web/public/data/`, and the React app in `web/` visualises it.
 
@@ -64,7 +66,7 @@ Open the local address Vite prints. The home page leads to three sections:
 - **Drivers** (`#/drivers`): driver profiles, teammate head-to-heads and a two-driver comparison.
 - **Seasons** (`#/seasons`): championship standings, points progression, round-by-round results and season records.
 
-Pushes to `main` publish the built app to GitHub Pages.
+Pushes to `main` publish the built app to GitHub Pages at [https://areeslindley.github.io/parc-ferme/](https://areeslindley.github.io/parc-ferme/).
 
 ## Cache
 

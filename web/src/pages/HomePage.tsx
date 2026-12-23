@@ -37,7 +37,7 @@ export default function HomePage() {
       <section className="hero home-hero" style={{ "--team": winner?.color ?? "var(--accent)" } as CSSProperties}>
         <div className="hero-copy">
           <div className="eyebrow">Latest race · {year}{latest ? ` · Round ${latest.event.round}` : ""}</div>
-          <h1>{winner ? `${winner.familyName} wins ${latest.event.name.replace(/ Grand Prix$/, "")}` : "Race Lens"}</h1>
+          <h1>{winner ? `${winner.familyName} wins ${latest.event.name.replace(/ Grand Prix$/, "")}` : "Parc Fermé"}</h1>
           <p className="hero-sub">
             {latest ? `${latest.event.location}, ${latest.event.country} · ${formatDate(latest.event.date)}` : "No races exported yet."}
           </p>

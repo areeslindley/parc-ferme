@@ -1,4 +1,4 @@
-name: Deploy Race Lens
+name: Deploy Parc Fermé
 
 on:
   push:
