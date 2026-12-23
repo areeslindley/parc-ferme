@@ -64,6 +64,8 @@ Open the local address Vite prints. The home page leads to three sections:
 - **Drivers** (`#/drivers`): driver profiles, teammate head-to-heads and a two-driver comparison.
 - **Seasons** (`#/seasons`): championship standings, points progression, round-by-round results and season records.
 
+Pushes to `main` publish the built app to GitHub Pages.
+
 ## Cache
 
 Downloaded data is stored in `./cache`. The first load of a session can take a minute. Later runs reuse that local cache and are faster. The cache directory is created automatically and is not tracked by git.
