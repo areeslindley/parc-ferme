@@ -3,9 +3,9 @@
 Needs network access on the first run, when FastF1 downloads session data.
 Later runs can reuse the local cache in ./cache.
 
-Without F1TV credentials, FastF1 can still load session results. Lap times
-and pit stops then come from the Jolpica-F1 API. session.laps, weather, and
-telemetry are checked when those tables actually loaded.
+Without F1TV credentials, results, lap times, and pit stops come from
+FastF1's Jolpica-F1 interface. session.laps, weather, and telemetry are
+checked only when those tables actually loaded.
 """
 
 from __future__ import annotations
@@ -18,37 +18,34 @@ from explore_session import (
     DEFAULT_SESSION,
     DEFAULT_YEAR,
     configure_cache,
-    load_jolpica_lap_times,
-    load_jolpica_pit_stops,
+    f1_auth_configured,
     load_session,
-    session_attr,
 )
 
 
-@pytest.mark.network
-def test_default_session_available_frames_are_non_empty() -> None:
+@pytest.fixture(scope="module")
+def data():
     configure_cache()
-    session = load_session(DEFAULT_YEAR, DEFAULT_EVENT, DEFAULT_SESSION)
+    return load_session(DEFAULT_YEAR, DEFAULT_EVENT, DEFAULT_SESSION)
 
-    assert isinstance(session.results, pd.DataFrame)
-    assert not session.results.empty
 
-    laps = session_attr(session, "laps")
-    weather = session_attr(session, "weather_data")
+@pytest.mark.network
+def test_results_are_non_empty(data) -> None:
+    assert isinstance(data.results, pd.DataFrame)
+    assert not data.results.empty
+    assert {"Position", "Abbreviation", "TeamName", "Points", "Status"} <= set(data.results.columns)
 
-    if laps is not None:
-        assert isinstance(laps, pd.DataFrame)
-        assert not laps.empty
+
+@pytest.mark.network
+def test_laps_weather_and_telemetry(data) -> None:
+    if f1_auth_configured():
+        for frame in (data.laps, data.weather, data.telemetry):
+            assert isinstance(frame, pd.DataFrame)
+            assert not frame.empty
     else:
-        year = int(session.event.year)
-        round_number = int(session.event["RoundNumber"])
-        lap_times = load_jolpica_lap_times(year, round_number)
-        pit_stops = load_jolpica_pit_stops(year, round_number)
-        assert isinstance(lap_times, pd.DataFrame)
-        assert isinstance(pit_stops, pd.DataFrame)
-        assert not lap_times.empty
-        assert not pit_stops.empty
-
-    if weather is not None:
-        assert isinstance(weather, pd.DataFrame)
-        assert not weather.empty
+        for frame in (data.jolpica_laps, data.jolpica_pits):
+            assert isinstance(frame, pd.DataFrame)
+            assert not frame.empty
+        assert data.laps is None
+        assert data.weather is None
+        assert data.telemetry is None

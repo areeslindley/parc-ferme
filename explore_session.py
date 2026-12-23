@@ -1,22 +1,54 @@
-"""Load one FastF1 session and print results, laps, weather, and lap telemetry."""
+"""Load one FastF1 session and print results, laps, weather, and lap telemetry.
+
+Without F1TV credentials, only FastF1's Jolpica-F1 interface is used, which
+provides results, lap times, and pit stops. With F1TV credentials, the full
+FastF1 session (laps, weather, telemetry) is loaded.
+"""
 
 from __future__ import annotations
 
 import argparse
 import os
+import time
+from dataclasses import dataclass
 from pathlib import Path
 
 import fastf1
 import pandas as pd
 import platformdirs
+import requests
 from fastf1.ergast import Ergast
-from fastf1.exceptions import DataNotLoadedError
+from fastf1.exceptions import DataNotLoadedError, ErgastError
 
 CACHE_DIR = Path(__file__).resolve().parent / "cache"
 DEFAULT_YEAR = 2025
 DEFAULT_EVENT = "Las Vegas"
 DEFAULT_SESSION = "R"
 JOLPICA_PAGE_SIZE = 100
+
+F1TV_NOTE = (
+    "Needs an F1TV Access/Pro/Premium subscription. Set F1_USERNAME and "
+    "F1_PASSWORD in the environment to enable it."
+)
+
+
+@dataclass
+class SessionData:
+    """Everything this script loads for one session.
+
+    ``laps``, ``weather`` and ``telemetry`` are only filled when the full
+    FastF1 session was loaded. ``jolpica_laps`` and ``jolpica_pits`` are the
+    fallback lap data used without F1TV credentials.
+    """
+
+    session: fastf1.core.Session
+    results: pd.DataFrame
+    laps: pd.DataFrame | None = None
+    weather: pd.DataFrame | None = None
+    telemetry: pd.DataFrame | None = None
+    telemetry_lap: fastf1.core.Lap | None = None
+    jolpica_laps: pd.DataFrame | None = None
+    jolpica_pits: pd.DataFrame | None = None
 
 
 def configure_cache(cache_dir: Path = CACHE_DIR) -> Path:
@@ -46,17 +78,17 @@ def f1_auth_configured() -> bool:
     return token_path.exists()
 
 
-def load_session(year: int, event: str, session_type: str) -> fastf1.core.Session:
-    session = fastf1.get_session(year, event, session_type)
-    if f1_auth_configured():
-        session.load()
-    else:
-        # Timing, weather, and telemetry currently need F1TV. Results still load.
-        session.load(laps=False, telemetry=False, weather=False, messages=False)
-    results = session_attr(session, "results")
-    if results is None or results.empty:
-        raise SystemExit("FastF1 did not load session results.")
-    return session
+def _retry(call, attempts: int = 6):
+    """Call a Jolpica-F1 request, backing off when the API rate-limits it."""
+    delay = 2.0
+    for attempt in range(attempts):
+        try:
+            return call()
+        except (ErgastError, requests.RequestException):
+            if attempt == attempts - 1:
+                raise
+            time.sleep(delay)
+            delay = min(delay * 2, 30)
 
 
 def _pages_to_frame(response) -> pd.DataFrame:
@@ -71,7 +103,7 @@ def _pages_to_frame(response) -> pd.DataFrame:
         if collected >= page.total_results:
             break
         try:
-            page = page.get_next_result_page()
+            page = _retry(page.get_next_result_page)
         except ValueError:
             break
     if not frames:
@@ -79,19 +111,79 @@ def _pages_to_frame(response) -> pd.DataFrame:
     return pd.concat(frames, ignore_index=True)
 
 
+def load_jolpica_results(year: int, round_number: int, session_name: str) -> pd.DataFrame:
+    """Load results from Jolpica-F1, renamed to FastF1's session.results columns."""
+    ergast = Ergast(limit=JOLPICA_PAGE_SIZE)
+    fetchers = {
+        "Race": ergast.get_race_results,
+        "Sprint": ergast.get_sprint_results,
+        "Qualifying": ergast.get_qualifying_results,
+    }
+    fetch = fetchers.get(session_name)
+    if fetch is None:
+        return pd.DataFrame()
+    raw = _pages_to_frame(_retry(lambda: fetch(season=year, round=round_number)))
+    if raw.empty:
+        return raw
+    raw = raw.rename(
+        columns={
+            "position": "Position",
+            "driverCode": "Abbreviation",
+            "constructorName": "TeamName",
+            "points": "Points",
+            "status": "Status",
+            "grid": "GridPosition",
+            "laps": "Laps",
+        }
+    )
+    return raw.sort_values("Position").reset_index(drop=True)
+
+
 def load_jolpica_lap_times(year: int, round_number: int) -> pd.DataFrame:
     ergast = Ergast(limit=JOLPICA_PAGE_SIZE)
-    return _pages_to_frame(ergast.get_lap_times(season=year, round=round_number))
+    return _pages_to_frame(_retry(lambda: ergast.get_lap_times(season=year, round=round_number)))
 
 
 def load_jolpica_pit_stops(year: int, round_number: int) -> pd.DataFrame:
     ergast = Ergast(limit=JOLPICA_PAGE_SIZE)
-    return _pages_to_frame(ergast.get_pit_stops(season=year, round=round_number))
+    return _pages_to_frame(_retry(lambda: ergast.get_pit_stops(season=year, round=round_number)))
 
 
 def pick_winner_fastest_lap(session: fastf1.core.Session) -> fastf1.core.Lap | None:
     winner = session.results.iloc[0]["Abbreviation"]
     return session.laps.pick_drivers(winner).pick_fastest()
+
+
+def load_session(year: int, event: str, session_type: str) -> SessionData:
+    session = fastf1.get_session(year, event, session_type)
+    round_number = int(session.event["RoundNumber"])
+
+    if not f1_auth_configured():
+        # Session.load() always contacts the F1 live timing API, which needs
+        # F1TV and would otherwise prompt for an F1 account login.
+        results = load_jolpica_results(year, round_number, session.name)
+        data = SessionData(session=session, results=results)
+        if session.name == "Race":
+            data.jolpica_laps = load_jolpica_lap_times(year, round_number)
+            data.jolpica_pits = load_jolpica_pit_stops(year, round_number)
+        return data
+
+    session.load()
+    results = session_attr(session, "results")
+    if results is None or results.empty:
+        raise SystemExit("FastF1 did not load session results.")
+    data = SessionData(
+        session=session,
+        results=results,
+        laps=session_attr(session, "laps"),
+        weather=session_attr(session, "weather_data"),
+    )
+    if data.laps is not None and not data.laps.empty:
+        lap = pick_winner_fastest_lap(session)
+        if lap is not None:
+            data.telemetry_lap = lap
+            data.telemetry = lap.get_telemetry()
+    return data
 
 
 def _print_frame(title: str, frame: pd.DataFrame, columns: list[str] | None = None) -> None:
@@ -101,36 +193,32 @@ def _print_frame(title: str, frame: pd.DataFrame, columns: list[str] | None = No
     print(view.to_string(index=False))
 
 
-def _print_unavailable(name: str) -> None:
+def _print_unavailable(name: str, reason: str = F1TV_NOTE) -> None:
     print(f"\n{name}")
     print("-" * len(name))
-    print(
-        "Not loaded. Current FastF1 releases need an F1TV Access/Pro/Premium "
-        "subscription for this data. Set F1_USERNAME and F1_PASSWORD in the "
-        "environment to enable it."
-    )
+    print(f"Not loaded. {reason}")
 
 
-def print_summary(session: fastf1.core.Session) -> None:
-    event_name = session.event["EventName"]
-    year = int(session.event.year)
-    round_number = int(session.event["RoundNumber"])
-    print(f"{year} {event_name} — {session.name}")
+def print_summary(data: SessionData) -> None:
+    session = data.session
+    print(f"{session.event.year} {session.event['EventName']} — {session.name}")
 
-    result_cols = ["Position", "Abbreviation", "TeamName", "Points", "Status"]
-    available_result_cols = [col for col in result_cols if col in session.results.columns]
-    _print_frame("Results (top 10)", session.results.head(10), available_result_cols)
-
-    laps = session_attr(session, "laps")
-    weather = session_attr(session, "weather_data")
-
-    if laps is not None and not laps.empty:
-        driver_count = laps["Driver"].nunique()
-        print(f"\nLaps: {len(laps)} rows, {driver_count} drivers")
-        print(f"Lap columns: {list(laps.columns)}")
+    if data.results.empty:
+        _print_unavailable(
+            "Results",
+            f"Jolpica-F1 has no results for a {session.name} session. {F1TV_NOTE}",
+        )
     else:
-        lap_times = load_jolpica_lap_times(year, round_number)
-        pit_stops = load_jolpica_pit_stops(year, round_number)
+        result_cols = ["Position", "Abbreviation", "TeamName", "Points", "Status", "Q3"]
+        available = [col for col in result_cols if col in data.results.columns]
+        _print_frame("Results (top 10)", data.results.head(10), available)
+
+    if data.laps is not None and not data.laps.empty:
+        driver_count = data.laps["Driver"].nunique()
+        print(f"\nLaps: {len(data.laps)} rows, {driver_count} drivers")
+        print(f"Lap columns: {list(data.laps.columns)}")
+    elif data.jolpica_laps is not None and not data.jolpica_laps.empty:
+        lap_times = data.jolpica_laps
         print(
             f"\nJolpica lap times: {len(lap_times)} rows, "
             f"{lap_times['driverId'].nunique()} drivers, "
@@ -138,27 +226,26 @@ def print_summary(session: fastf1.core.Session) -> None:
         )
         print(f"Lap-time columns: {list(lap_times.columns)}")
         _print_frame("Lap times (first 8 rows)", lap_times.head(8))
-        _print_frame("Pit stops (first 8 rows)", pit_stops.head(8))
+        if data.jolpica_pits is not None and not data.jolpica_pits.empty:
+            _print_frame("Pit stops (first 8 rows)", data.jolpica_pits.head(8))
         _print_unavailable("FastF1 session.laps (sector times, compounds, tyre life)")
+    else:
+        _print_unavailable("Laps")
 
-    if weather is not None and not weather.empty:
+    if data.weather is not None and not data.weather.empty:
         _print_frame(
             "Weather data (first 5 samples; sampled over time, not one row per lap)",
-            weather.head(5),
+            data.weather.head(5),
         )
     else:
         _print_unavailable("Weather data")
 
-    if laps is None or laps.empty:
+    if data.telemetry is None or data.telemetry.empty:
         _print_unavailable("Lap telemetry")
         return
 
-    lap = pick_winner_fastest_lap(session)
-    if lap is None:
-        print("\nNo fastest lap found for the race winner.")
-        return
-
-    telemetry = lap.get_telemetry()
+    lap = data.telemetry_lap
+    telemetry = data.telemetry
     print(
         f"\nTelemetry for {lap['Driver']} fastest lap "
         f"(lap {int(lap['LapNumber'])}, {lap['LapTime']})"
@@ -190,8 +277,10 @@ def main() -> None:
     args = parse_args()
     cache_dir = configure_cache()
     print(f"Cache directory: {cache_dir}")
-    session = load_session(args.year, args.event, args.session)
-    print_summary(session)
+    if not f1_auth_configured():
+        print("F1TV credentials not set; using Jolpica-F1 data only.")
+    data = load_session(args.year, args.event, args.session)
+    print_summary(data)
 
 
 if __name__ == "__main__":

@@ -14,10 +14,10 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Current FastF1 releases need an active F1TV Access/Pro/Premium subscription for timing, weather, and telemetry. Without those credentials, this starter still loads:
+Current FastF1 releases need an active F1TV Access/Pro/Premium subscription for timing, weather, and telemetry. Without those credentials, the script does not contact the F1 live timing API and does not ask for a login. It uses FastF1's Jolpica-F1 interface instead, which provides:
 
-- `session.results` from FastF1
-- lap times and pit stops from FastF1's Jolpica-F1 interface
+- race, sprint, and qualifying results
+- lap times and pit stops for races
 
 To enable the full session tables later, set credentials in the environment. Do not put them in this repository:
 
@@ -30,9 +30,11 @@ Details: [F1TV Account Authentication](https://docs.fastf1.dev/api_reference/acc
 
 ## Run
 
-From this directory, with the virtual environment activated:
+From the `f1-data/` directory, with the virtual environment activated:
 
 ```bash
+cd f1-data
+source .venv/bin/activate
 python explore_session.py
 ```
 
@@ -42,7 +44,25 @@ Defaults load the **2025 Las Vegas Grand Prix race**. Override with:
 python explore_session.py --year 2025 --event "Las Vegas" --session R
 ```
 
-The script prints session results, then either FastF1 laps / weather / telemetry or the Jolpica lap-time and pit-stop tables that are available without F1TV. Without F1TV credentials it loads results only from the session object, then fills lap times and pit stops from Jolpica-F1.
+The script prints session results, then either FastF1 laps / weather / telemetry or the Jolpica lap-time and pit-stop tables that are available without F1TV.
+
+## Web dashboard
+
+`export_session.py` writes race data, sprint results, season standings and driver profiles to `web/public/data/`, and the React app in `web/` visualises it.
+
+```bash
+python export_session.py            # export the 2025 season
+python export_session.py --event "Las Vegas"
+cd web
+npm install
+npm run dev
+```
+
+Open the local address Vite prints. The home page leads to three sections:
+
+- **Races** (`#/races`): the season calendar and a race dashboard with results, positions through the race, lap times, pit stops and qualifying.
+- **Drivers** (`#/drivers`): driver profiles, teammate head-to-heads and a two-driver comparison.
+- **Seasons** (`#/seasons`): championship standings, points progression, round-by-round results and season records.
 
 ## Cache
 

@@ -1,0 +1,272 @@
+{
+  "default": "2025-22-las-vegas",
+  "seasons": [
+    2025
+  ],
+  "sessions": [
+    {
+      "id": "2025-01-melbourne",
+      "year": 2025,
+      "round": 1,
+      "name": "Australian Grand Prix",
+      "officialName": "FORMULA 1 LOUIS VUITTON AUSTRALIAN GRAND PRIX 2025",
+      "location": "Melbourne",
+      "country": "Australia",
+      "date": "2025-03-16",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-02-shanghai",
+      "year": 2025,
+      "round": 2,
+      "name": "Chinese Grand Prix",
+      "officialName": "FORMULA 1 HEINEKEN CHINESE GRAND PRIX 2025",
+      "location": "Shanghai",
+      "country": "China",
+      "date": "2025-03-23",
+      "format": "sprint_qualifying"
+    },
+    {
+      "id": "2025-03-suzuka",
+      "year": 2025,
+      "round": 3,
+      "name": "Japanese Grand Prix",
+      "officialName": "FORMULA 1 LENOVO JAPANESE GRAND PRIX 2025 ",
+      "location": "Suzuka",
+      "country": "Japan",
+      "date": "2025-04-06",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-04-sakhir",
+      "year": 2025,
+      "round": 4,
+      "name": "Bahrain Grand Prix",
+      "officialName": "FORMULA 1 GULF AIR BAHRAIN GRAND PRIX 2025",
+      "location": "Sakhir",
+      "country": "Bahrain",
+      "date": "2025-04-13",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-05-jeddah",
+      "year": 2025,
+      "round": 5,
+      "name": "Saudi Arabian Grand Prix",
+      "officialName": "FORMULA 1 STC SAUDI ARABIAN GRAND PRIX 2025",
+      "location": "Jeddah",
+      "country": "Saudi Arabia",
+      "date": "2025-04-20",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-06-miami-gardens",
+      "year": 2025,
+      "round": 6,
+      "name": "Miami Grand Prix",
+      "officialName": "FORMULA 1 CRYPTO.COM MIAMI GRAND PRIX 2025",
+      "location": "Miami Gardens",
+      "country": "United States",
+      "date": "2025-05-04",
+      "format": "sprint_qualifying"
+    },
+    {
+      "id": "2025-07-imola",
+      "year": 2025,
+      "round": 7,
+      "name": "Emilia Romagna Grand Prix",
+      "officialName": "FORMULA 1 AWS GRAN PREMIO DEL MADE IN ITALY E DELL'EMILIA-ROMAGNA 2025",
+      "location": "Imola",
+      "country": "Italy",
+      "date": "2025-05-18",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-08-monaco",
+      "year": 2025,
+      "round": 8,
+      "name": "Monaco Grand Prix",
+      "officialName": "FORMULA 1 TAG HEUER GRAND PRIX DE MONACO 2025",
+      "location": "Monaco",
+      "country": "Monaco",
+      "date": "2025-05-25",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-09-barcelona",
+      "year": 2025,
+      "round": 9,
+      "name": "Spanish Grand Prix",
+      "officialName": "FORMULA 1 ARAMCO GRAN PREMIO DE ESPA\u00d1A 2025",
+      "location": "Barcelona",
+      "country": "Spain",
+      "date": "2025-06-01",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-10-montreal",
+      "year": 2025,
+      "round": 10,
+      "name": "Canadian Grand Prix",
+      "officialName": "FORMULA 1 PIRELLI GRAND PRIX DU CANADA 2025",
+      "location": "Montr\u00e9al",
+      "country": "Canada",
+      "date": "2025-06-15",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-11-spielberg",
+      "year": 2025,
+      "round": 11,
+      "name": "Austrian Grand Prix",
+      "officialName": "FORMULA 1 MSC CRUISES AUSTRIAN GRAND PRIX 2025",
+      "location": "Spielberg",
+      "country": "Austria",
+      "date": "2025-06-29",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-12-silverstone",
+      "year": 2025,
+      "round": 12,
+      "name": "British Grand Prix",
+      "officialName": "FORMULA 1 QATAR AIRWAYS BRITISH GRAND PRIX 2025",
+      "location": "Silverstone",
+      "country": "United Kingdom",
+      "date": "2025-07-06",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-13-spa-francorchamps",
+      "year": 2025,
+      "round": 13,
+      "name": "Belgian Grand Prix",
+      "officialName": "FORMULA 1 MO\u00cbT & CHANDON BELGIAN GRAND PRIX 2025",
+      "location": "Spa-Francorchamps",
+      "country": "Belgium",
+      "date": "2025-07-27",
+      "format": "sprint_qualifying"
+    },
+    {
+      "id": "2025-14-budapest",
+      "year": 2025,
+      "round": 14,
+      "name": "Hungarian Grand Prix",
+      "officialName": "FORMULA 1 LENOVO HUNGARIAN GRAND PRIX 2025",
+      "location": "Budapest",
+      "country": "Hungary",
+      "date": "2025-08-03",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-15-zandvoort",
+      "year": 2025,
+      "round": 15,
+      "name": "Dutch Grand Prix",
+      "officialName": "FORMULA 1 HEINEKEN DUTCH GRAND PRIX 2025",
+      "location": "Zandvoort",
+      "country": "Netherlands",
+      "date": "2025-08-31",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-16-monza",
+      "year": 2025,
+      "round": 16,
+      "name": "Italian Grand Prix",
+      "officialName": "FORMULA 1 PIRELLI GRAN PREMIO D\u2019ITALIA 2025",
+      "location": "Monza",
+      "country": "Italy",
+      "date": "2025-09-07",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-17-baku",
+      "year": 2025,
+      "round": 17,
+      "name": "Azerbaijan Grand Prix",
+      "officialName": "FORMULA 1 QATAR AIRWAYS AZERBAIJAN GRAND PRIX 2025",
+      "location": "Baku",
+      "country": "Azerbaijan",
+      "date": "2025-09-21",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-18-marina-bay",
+      "year": 2025,
+      "round": 18,
+      "name": "Singapore Grand Prix",
+      "officialName": "FORMULA 1 SINGAPORE AIRLINES SINGAPORE GRAND PRIX 2025",
+      "location": "Marina Bay",
+      "country": "Singapore",
+      "date": "2025-10-05",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-19-austin",
+      "year": 2025,
+      "round": 19,
+      "name": "United States Grand Prix",
+      "officialName": "FORMULA 1 MSC CRUISES UNITED STATES GRAND PRIX 2025",
+      "location": "Austin",
+      "country": "United States",
+      "date": "2025-10-19",
+      "format": "sprint_qualifying"
+    },
+    {
+      "id": "2025-20-mexico-city",
+      "year": 2025,
+      "round": 20,
+      "name": "Mexico City Grand Prix",
+      "officialName": "FORMULA 1 GRAN PREMIO DE LA CIUDAD DE M\u00c9XICO 2025",
+      "location": "Mexico City",
+      "country": "Mexico",
+      "date": "2025-10-26",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-21-sao-paulo",
+      "year": 2025,
+      "round": 21,
+      "name": "S\u00e3o Paulo Grand Prix",
+      "officialName": "FORMULA 1 MSC CRUISES GRANDE PR\u00caMIO DE S\u00c3O PAULO 2025",
+      "location": "S\u00e3o Paulo",
+      "country": "Brazil",
+      "date": "2025-11-09",
+      "format": "sprint_qualifying"
+    },
+    {
+      "id": "2025-22-las-vegas",
+      "year": 2025,
+      "round": 22,
+      "name": "Las Vegas Grand Prix",
+      "officialName": "FORMULA 1 HEINEKEN LAS VEGAS GRAND PRIX 2025",
+      "location": "Las Vegas",
+      "country": "United States",
+      "date": "2025-11-22",
+      "format": "conventional"
+    },
+    {
+      "id": "2025-23-lusail",
+      "year": 2025,
+      "round": 23,
+      "name": "Qatar Grand Prix",
+      "officialName": "FORMULA 1 QATAR AIRWAYS QATAR GRAND PRIX 2025",
+      "location": "Lusail",
+      "country": "Qatar",
+      "date": "2025-11-30",
+      "format": "sprint_qualifying"
+    },
+    {
+      "id": "2025-24-yas-island",
+      "year": 2025,
+      "round": 24,
+      "name": "Abu Dhabi Grand Prix",
+      "officialName": "FORMULA 1 ETIHAD AIRWAYS ABU DHABI GRAND PRIX 2025",
+      "location": "Yas Island",
+      "country": "United Arab Emirates",
+      "date": "2025-12-07",
+      "format": "conventional"
+    }
+  ]
+}
