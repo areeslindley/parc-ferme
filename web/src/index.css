@@ -371,6 +371,116 @@ th:has(.th-btn) { }
 .leader-card strong { font-family: "Saira", sans-serif; font-style: italic; font-weight: 800; font-stretch: 75%; font-size: 34px; text-transform: uppercase; line-height: 1; }
 .span-6 { grid-column: span 6; }
 
+.bar-race { display: flex; flex-direction: column; gap: 14px; }
+.bar-race-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.bar-race-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bar-race-limit { display: flex; gap: 6px; }
+.bar-race-scrub { flex: 1 1 180px; min-width: 160px; }
+.bar-race-scrub input { width: 100%; accent-color: #e10600; }
+.bar-race-stage {
+  position: relative;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 16px 16px 28px;
+  background: rgba(7, 8, 13, 0.35);
+  overflow: hidden;
+}
+.bar-race-meta { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; margin-bottom: 14px; }
+.bar-race-meta strong {
+  display: block;
+  margin-top: 4px;
+  font-family: "Saira", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--team, var(--text));
+}
+.bar-race-meta .muted { display: block; margin-top: 4px; font-size: 13px; }
+.bar-race-round { text-align: right; }
+.bar-race-round span { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.bar-race-round b {
+  display: block;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 52px;
+  line-height: 0.9;
+  font-weight: 800;
+}
+.bar-race-round em { display: block; margin-top: 4px; color: var(--muted); font-style: normal; font-size: 13px; }
+.bar-race-chart { position: relative; height: calc(var(--rows) * 42px); margin: 0 0 8px 0; }
+.bar-race-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 42px;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.45s ease, opacity 0.35s ease;
+}
+.bar-race-chart.is-scrubbing .bar-race-row { transition: none; }
+.bar-race-name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.bar-race-pos { width: 16px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.bar-race-driver { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-race-code { display: none; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+.bar-race-track { position: relative; height: 22px; margin-right: 72px; }
+.bar-race-fill {
+  position: relative;
+  height: 100%;
+  min-width: 8px;
+}
+.bar-race-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--team);
+}
+.bar-race-pts {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.bar-race-row.is-leader .bar-race-bar {
+  box-shadow: 0 0 0 2px #fff, 0 0 18px color-mix(in srgb, var(--team) 70%, transparent);
+}
+.bar-race-row.is-leader .bar-race-driver,
+.bar-race-row.is-leader .bar-race-pts { color: #fff; }
+.bar-race-lead {
+  position: absolute;
+  left: calc(100% + 36px);
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.bar-race-axis { position: relative; height: 16px; margin-left: 158px; color: var(--muted); font-size: 11px; }
+.bar-race-axis span { position: absolute; transform: translateX(-50%); }
+.bar-race-axis span:first-child { transform: none; }
+.bar-race-axis span:last-child { transform: translateX(-100%); }
+
+@media (max-width: 700px) {
+  .bar-race-meta { flex-direction: column; align-items: flex-start; }
+  .bar-race-round { text-align: left; }
+  .bar-race-row { grid-template-columns: 78px minmax(0, 1fr); }
+  .bar-race-driver { display: none; }
+  .bar-race-code { display: inline; }
+  .bar-race-axis { margin-left: 88px; }
+  .bar-race-round b { font-size: 40px; }
+  .bar-race-meta strong { font-size: 22px; }
+  .bar-race-lead { display: none; }
+  .bar-race-track { margin-right: 36px; }
+}
+
 @media (max-width: 900px) {
   .home-hero, .section-cards, .season-leaders { grid-template-columns: 1fr; }
   .kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

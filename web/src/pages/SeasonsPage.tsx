@@ -7,6 +7,7 @@ import { useDataset } from "../dataContext";
 import { formatDate, lapTime, statusKind } from "../format";
 import { allDriverStats, driverOf, fullName, raceSummary, seasonRaces, seasonYears, type DriverStats } from "../stats";
 import type { SeasonStandings } from "../types";
+import { PointsRaceBars } from "../PointsRaceBars";
 import { CardHead, Kpi } from "./RacesPage";
 
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -89,6 +90,11 @@ export default function SeasonsPage() {
         <section className="card span-5">
           <CardHead title="Constructor points" subtitle="Official constructor standings after each round." />
           <PointsRace standings={standings} stats={stats} kind="constructors" />
+        </section>
+
+        <section className="card span-12">
+          <CardHead title="Points race, round by round" subtitle="Top drivers by championship points as each round is completed. The leader is highlighted." />
+          <PointsRaceBars standings={standings} stats={stats} />
         </section>
 
         <section className="card span-6">
